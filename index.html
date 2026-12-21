@@ -5,198 +5,220 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10264b">
-<title>AYANET DAILY | Your World, Your People</title>
+<title>AYANET DAILY - Your World</title>
 
 <style>
 :root {
   --navy:#10264b;
   --gold:#b58b2b;
   --bg:#f1f4f9;
-  --white:#ffffff;
-  --muted:#788398;
-  --border:#e6eaf0;
+  --white:#fff;
+  --muted:#718096;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
+  font-family:Arial,sans-serif;
   background:var(--bg);
-  color:#18243a;
-  font-family:Arial, sans-serif;
+  color:#17243a;
 }
-button,input,textarea {font:inherit}
-button {cursor:pointer}
 header {
   background:var(--navy);
   color:white;
-  padding:14px 5%;
+  padding:17px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   position:sticky;
   top:0;
   z-index:10;
-  box-shadow:0 3px 12px #10264b22;
 }
-.logo {font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span {color:var(--gold)}
-.tagline {font-size:11px;color:#d9deeb;margin-top:4px}
-.header-right {display:flex;align-items:center;gap:15px}
-.header-right button {
-  border:0;background:transparent;color:white;font-size:20px;
-}
+.brand {font-size:23px;font-weight:900;letter-spacing:1px}
+.tagline {font-size:10px;color:#e7c978;margin-top:5px}
 .profile {
-  width:35px;height:35px;border-radius:50%;
-  background:var(--gold);color:white;
-  display:grid;place-items:center;font-weight:bold;
+  background:var(--gold);
+  color:white;
+  padding:10px 14px;
+  border-radius:25px;
+  font-weight:bold;
+}
+nav {
+  background:white;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid #e2e8f0;
+}
+nav button {
+  border:0;
+  background:#f1f4f9;
+  padding:11px 15px;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+  color:var(--navy);
+}
+nav button.active,nav button:hover {
+  background:var(--navy);
+  color:white;
 }
 .container {
-  max-width:1200px;
-  margin:22px auto;
+  max-width:1150px;
+  margin:25px auto;
   padding:0 15px;
   display:grid;
-  grid-template-columns:220px minmax(0,1fr) 260px;
+  grid-template-columns:230px minmax(0,600px) 240px;
   gap:20px;
 }
 .panel,.card {
   background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:16px;
-  margin-bottom:15px;
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:17px;
+  box-shadow:0 2px 9px #10264b0d;
 }
-.sidebar {position:sticky;top:85px;align-self:start}
-.menu-item {
-  display:flex;align-items:center;gap:12px;
-  padding:12px 10px;border-radius:9px;
-  cursor:pointer;color:#43506a;
-  font-weight:600;margin:3px 0;
+h2,h3 {color:var(--navy)}
+.side-link {
+  padding:12px 8px;
+  border-bottom:1px solid #edf0f5;
+  font-weight:bold;
+  cursor:pointer;
 }
-.menu-item:hover,.menu-item.active {
-  background:#edf1f8;color:var(--navy);
-}
-.menu-icon {font-size:20px;width:25px}
-.section-title {font-size:16px;font-weight:800;margin:0 0 13px}
+.side-link:hover {color:var(--gold)}
 .welcome {
-  background:linear-gradient(120deg,#10264b,#1c4679);
-  color:white;border-radius:15px;
-  padding:23px;margin-bottom:17px;
+  background:linear-gradient(130deg,#10264b,#254d7b);
+  color:white;
+  padding:25px;
+  border-radius:16px;
+  margin-bottom:18px;
 }
-.welcome h1 {font-size:25px;margin:0 0 9px}
-.welcome p {color:#e0e7f4;line-height:1.5;margin:0}
-.gold {color:#e8c56e}
-.daily-question {
+.welcome h1 {color:white;margin-top:0}
+.welcome p {color:#e1e9f5}
+.gold {color:#e8c36b}
+.question {
   background:#fff8e8;
-  border:1px solid #f0dfb5;
-  padding:15px;border-radius:12px;
-  margin-top:17px;color:#26354c;
+  padding:17px;
+  border-radius:12px;
+  margin-bottom:18px;
 }
-.daily-question p {font-weight:700;line-height:1.5}
-.choice {
-  border:1px solid #e4d5ae;
-  background:white;color:#493b1c;
-  padding:9px 13px;border-radius:20px;
-  margin:4px 4px 0 0;
+.question button {
+  background:white;
+  border:1px solid #e5d4a8;
+  padding:10px;
+  margin:5px 4px 0 0;
+  border-radius:20px;
+  cursor:pointer;
 }
-.choice.selected {background:var(--gold);color:white}
-.tabs {
-  display:flex;gap:7px;overflow-x:auto;
-  margin-bottom:15px;padding-bottom:5px;
-}
-.tab {
-  border:1px solid var(--border);
-  background:white;padding:10px 15px;
-  border-radius:20px;white-space:nowrap;
-  color:#526078;font-weight:700;
-}
-.tab.active {background:var(--navy);color:white}
 .composer textarea {
-  width:100%;border:1px solid var(--border);
-  border-radius:9px;padding:12px;
-  resize:vertical;min-height:65px;
-  outline-color:var(--gold);
+  width:100%;
+  min-height:85px;
+  resize:vertical;
+  border:1px solid #dce3ed;
+  border-radius:10px;
+  padding:13px;
+  font:inherit;
 }
+.uploads {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.upload-label {
+  background:#f1f4f9;
+  color:var(--navy);
+  padding:11px 14px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.upload-label input {display:none}
 .primary {
-  background:var(--navy);color:white;
-  border:0;border-radius:8px;
-  padding:10px 17px;font-weight:700;
+  background:var(--gold);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-weight:bold;
+  cursor:pointer;
 }
-.primary:hover {background:#1d416f}
-.post {line-height:1.55}
-.post-top {display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.primary:hover {filter:brightness(.95)}
+.preview {
+  display:none;
+  margin:12px 0;
+}
+.preview img,.preview video {
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#111;
+}
+.post-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
 .avatar {
-  width:40px;height:40px;border-radius:50%;
-  display:grid;place-items:center;
-  background:#e9eef8;color:var(--navy);
-  font-weight:800;flex-shrink:0;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--navy);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
 }
-.post-name {font-weight:800}
-.small {font-size:12px;color:var(--muted);margin-top:3px}
-.post-content {margin:10px 0;color:#344158}
+.post-name {font-weight:bold;color:var(--navy)}
+.post-time {font-size:12px;color:var(--muted);margin-top:4px}
+.post-media img,.post-media video {
+  width:100%;
+  max-height:480px;
+  object-fit:contain;
+  border-radius:12px;
+  background:#111;
+  margin-top:10px;
+}
 .post-actions {
-  border-top:1px solid var(--border);
-  display:flex;gap:20px;padding-top:12px;margin-top:12px;
+  display:flex;
+  gap:10px;
+  border-top:1px solid #edf0f5;
+  padding-top:12px;
+  margin-top:12px;
+  flex-wrap:wrap;
 }
 .post-actions button {
-  border:0;background:transparent;color:#637087;
-  font-weight:600;
+  background:#f1f4f9;
+  border:0;
+  border-radius:20px;
+  padding:9px 13px;
+  cursor:pointer;
 }
-.post-actions button.liked {color:#d64d65}
-.post-tag {
-  display:inline-block;background:#edf1f8;
-  color:var(--navy);padding:4px 9px;
-  border-radius:15px;font-size:11px;font-weight:700;
+.post-actions button.liked {color:#c62828}
+.comment-area {display:none;margin-top:12px}
+.comment-area input {
+  width:100%;
+  padding:11px;
+  border:1px solid #dce3ed;
+  border-radius:8px;
 }
-.trend {
-  padding:11px 0;border-bottom:1px solid var(--border);
+.small {font-size:13px;color:var(--muted)}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
 }
-.trend:last-child {border:0}
-.trend strong {display:block;font-size:13px;margin:4px 0}
-.trend small {color:var(--muted)}
-.opportunity {
-  padding:11px 0;border-bottom:1px solid var(--border);
-}
-.opportunity strong {font-size:13px}
-.opportunity p {font-size:12px;color:var(--muted);margin:5px 0}
-.footer {text-align:center;color:var(--muted);font-size:11px;padding:20px}
-.empty {text-align:center;padding:35px 10px;color:var(--muted)}
-#notice {
-  position:fixed;bottom:85px;left:50%;
-  transform:translateX(-50%);
-  background:var(--navy);color:white;
-  padding:12px 20px;border-radius:9px;
-  display:none;z-index:30;
-  box-shadow:0 4px 15px #0002;
-}
-.mobile-nav {display:none}
-@media(max-width:900px) {
-  .container {grid-template-columns:190px minmax(0,1fr)}
-  .rightbar {display:none}
-}
-@media(max-width:620px) {
-  header {padding:12px 15px}
-  .logo {font-size:20px}
-  .tagline {font-size:9px}
-  .container {
-    display:block;margin:14px auto;
-    padding:0 11px 75px;
-  }
-  .sidebar {display:none}
-  .welcome {padding:20px}
-  .welcome h1 {font-size:22px}
-  .mobile-nav {
-    display:flex;position:fixed;bottom:0;left:0;right:0;
-    background:white;border-top:1px solid var(--border);
-    justify-content:space-around;padding:10px 2px;
-    z-index:20;
-  }
-  .mobile-nav button {
-    border:0;background:transparent;
-    color:#647087;font-size:19px;
-  }
-  .mobile-nav button span {
-    display:block;font-size:9px;margin-top:4px;
-  }
-  .panel,.card {padding:13px}
+.hidden {display:none!important}
+@media(max-width:850px) {
+  .container {grid-template-columns:1fr;max-width:650px}
+  .left,.right {display:none}
+  header {padding:14px}
+  .brand {font-size:20px}
+  nav {justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  nav button {white-space:nowrap}
 }
 </style>
 </head>
@@ -205,297 +227,297 @@ header {
 
 <header>
   <div>
-    <div class="logo">AYANET <span>DAILY</span></div>
+    <div class="brand">AYANET DAILY</div>
     <div class="tagline">YOUR WORLD. YOUR PEOPLE. YOUR NEXT MOVE.</div>
   </div>
-  <div class="header-right">
-    <button onclick="notify('Notifications will be available after account setup.')" aria-label="Notifications">♧</button>
-    <div class="profile">A</div>
-  </div>
+  <div class="profile">👤 My profile</div>
 </header>
+
+<nav>
+  <button class="active" onclick="showSection('Home',this)">⌂ Home</button>
+  <button onclick="showSection('Vibe',this)">♫ Vibe</button>
+  <button onclick="showSection('Pulse',this)">◉ Pulse</button>
+  <button onclick="showSection('Circle',this)">◎ Circle</button>
+  <button onclick="showSection('Opportunities',this)">✦ Opportunities</button>
+  <button onclick="showSection('Market',this)">▣ Market</button>
+</nav>
 
 <div class="container">
 
-<!-- LEFT NAVIGATION -->
-<aside class="sidebar">
+<aside class="left">
   <div class="panel">
-    <div class="section-title">Explore AYANET</div>
-    <div class="menu-item active" onclick="showSection('HOME',this)"><span class="menu-icon">⌂</span> Home</div>
-    <div class="menu-item" onclick="showSection('VIBE',this)"><span class="menu-icon">♫</span> Vibe</div>
-    <div class="menu-item" onclick="showSection('PULSE',this)"><span class="menu-icon">◉</span> Pulse</div>
-    <div class="menu-item" onclick="showSection('CIRCLE',this)"><span class="menu-icon">◎</span> Circle</div>
-    <div class="menu-item" onclick="showSection('OPPORTUNITIES',this)"><span class="menu-icon">✦</span> Opportunities</div>
-    <div class="menu-item" onclick="showSection('MARKET',this)"><span class="menu-icon">▣</span> Market</div>
+    <h3>Explore AYANET</h3>
+    <div class="side-link" onclick="showSection('Home')">⌂ Home</div>
+    <div class="side-link" onclick="showSection('Vibe')">♫ Videos and photos</div>
+    <div class="side-link" onclick="showSection('Pulse')">◉ Kenya updates</div>
+    <div class="side-link" onclick="showSection('Circle')">◎ Communities</div>
+    <div class="side-link" onclick="showSection('Opportunities')">✦ Opportunities</div>
+    <div class="side-link" onclick="showSection('Market')">▣ Marketplace</div>
   </div>
   <div class="panel">
-    <div class="section-title">Your community</div>
+    <h3>Your community</h3>
     <p class="small">Discover people and activities across Kenya.</p>
-    <div class="menu-item" onclick="notify('County communities are coming soon.')">📍 Kenya communities</div>
-    <div class="menu-item" onclick="notify('Your profile will be available after registration.')">👤 My profile</div>
+    📍 Kenya communities
   </div>
 </aside>
 
-<!-- MAIN FEED -->
 <main>
-  <section class="welcome">
-    <h1>Welcome to <span class="gold">AYANET DAILY</span> 👋</h1>
-    <p>Your Kenya. Your community. Your opportunities.<br>
-    Discover something interesting today.</p>
 
-    <div class="daily-question">
-      <span class="post-tag">TODAY'S QUESTION</span>
-      <p>What would make life better for young people in Kenya?</p>
-      <button class="choice" onclick="vote(this)">More jobs</button>
-      <button class="choice" onclick="vote(this)">Business opportunities</button>
-      <button class="choice" onclick="vote(this)">Better education</button>
-      <button class="choice" onclick="vote(this)">More skills</button>
-    </div>
-  </section>
+<section class="welcome">
+  <h1>Welcome to AYANET DAILY 👋</h1>
+  <p>Your Kenya. Your community. Your opportunities.</p>
+  <p class="gold">Discover something interesting today.</p>
+</section>
 
-  <div class="tabs" id="tabs">
-    <button class="tab active" onclick="filterPosts('ALL',this)">For you</button>
-    <button class="tab" onclick="filterPosts('VIBE',this)">Vibe</button>
-    <button class="tab" onclick="filterPosts('PULSE',this)">Pulse</button>
-    <button class="tab" onclick="filterPosts('CIRCLE',this)">Circle</button>
-    <button class="tab" onclick="filterPosts('OPPORTUNITIES',this)">Opportunities</button>
-    <button class="tab" onclick="filterPosts('MARKET',this)">Market</button>
+<section class="question">
+  <strong>📊 TODAY'S QUESTION</strong>
+  <p>What would make life better for young people in Kenya?</p>
+  <button onclick="vote(this)">More jobs</button>
+  <button onclick="vote(this)">Business opportunities</button>
+  <button onclick="vote(this)">Better education</button>
+  <button onclick="vote(this)">More skills</button>
+  <p id="voteMessage" class="small"></p>
+</section>
+
+<div class="panel composer">
+  <h3>Share something with Kenya 🌍</h3>
+  <textarea id="caption" placeholder="What's happening? Share your thoughts, talent or story..."></textarea>
+
+  <div class="uploads">
+    <label class="upload-label">
+      📷 Add photo
+      <input id="photoInput" type="file" accept="image/*">
+    </label>
+
+    <label class="upload-label">
+      🎥 Add video
+      <input id="videoInput" type="file" accept="video/*">
+    </label>
+
+    <select id="category" style="padding:10px;border:1px solid #ddd;border-radius:8px">
+      <option value="Circle">Circle</option>
+      <option value="Vibe">Vibe</option>
+      <option value="Pulse">Pulse</option>
+      <option value="Opportunities">Opportunities</option>
+      <option value="Market">Market</option>
+    </select>
   </div>
 
-  <section class="card composer">
-    <div class="section-title">Share something with Kenya</div>
-    <textarea id="postText" placeholder="What's happening? Share an idea, a story or something interesting..."></textarea>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px">
-      <select id="postCategory" style="padding:9px;border:1px solid #e6eaf0;border-radius:8px">
-        <option value="CIRCLE">Circle</option>
-        <option value="VIBE">Vibe</option>
-        <option value="PULSE">Pulse</option>
-        <option value="OPPORTUNITIES">Opportunities</option>
-        <option value="MARKET">Market</option>
-      </select>
-      <button class="primary" onclick="addPost()">Share post</button>
+  <div class="preview" id="preview"></div>
+  <button class="primary" onclick="publishPost()">Share post ↗</button>
+  <p class="small">Your selected photo or video will appear in this browser's feed preview.</p>
+</div>
+
+<div id="feed">
+  <article class="card">
+    <div class="post-header">
+      <div class="avatar">M</div>
+      <div>
+        <div class="post-name">AYANET MARKET</div>
+        <div class="post-time">Explore · Kenya</div>
+      </div>
     </div>
-  </section>
+    <strong>MARKET</strong>
+    <p>Have a product or service to offer? AYANET MARKET will help young entrepreneurs connect with potential customers.</p>
+    <div class="post-actions">
+      <button onclick="likePost(this)">♡ Like</button>
+      <button onclick="toggleComment(this)">◯ Comment</button>
+      <button onclick="sharePost()">↗ Share</button>
+    </div>
+    <div class="comment-area">
+      <input placeholder="Write a comment..." onkeydown="sendComment(event,this)">
+      <p class="small"></p>
+    </div>
+  </article>
+</div>
 
-  <div id="feed"></div>
-
-  <div class="footer">
-    AYANET DAILY © 2026 · Your world. Your people. Your next move.
-  </div>
 </main>
 
-<!-- RIGHT SIDEBAR -->
-<aside class="rightbar">
+<aside class="right">
   <div class="panel">
-    <div class="section-title">🔥 Trending conversations</div>
-    <div class="trend">
-      <small>YOUTH & COMMUNITY</small>
-      <strong>#KenyanYouth</strong>
-      <small>Ideas for a better future</small>
-    </div>
-    <div class="trend">
-      <small>ENTERTAINMENT</small>
-      <strong>#KenyaVibes</strong>
-      <small>What's making people smile?</small>
-    </div>
-    <div class="trend">
-      <small>BUSINESS</small>
-      <strong>#YoungEntrepreneurs</strong>
-      <small>Building something new</small>
-    </div>
+    <h3>🔥 Trending conversations</h3>
+    <p><b>#KenyanYouth</b><br><span class="small">Ideas for a better future</span></p>
+    <p><b>#KenyaVibes</b><br><span class="small">What's making people smile?</span></p>
+    <p><b>#YoungEntrepreneurs</b><br><span class="small">Building something new</span></p>
   </div>
-
   <div class="panel">
-    <div class="section-title">💡 Opportunities</div>
-    <div class="opportunity">
-      <strong>Discover local jobs</strong>
-      <p>Find opportunities in your community.</p>
-    </div>
-    <div class="opportunity">
-      <strong>Learn new skills</strong>
-      <p>Explore ways to grow your abilities.</p>
-    </div>
-    <div class="opportunity">
-      <strong>Start a business</strong>
-      <p>Share your services and ideas.</p>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="section-title">About AYANET</div>
-    <p class="small">A home for Kenyan youth to discover, connect, participate and progress.</p>
-    <p class="small">Built in Kenya 🇰🇪</p>
+    <h3>💡 Opportunities</h3>
+    <p><b>Discover local jobs</b><br><span class="small">Find opportunities in your community.</span></p>
+    <p><b>Learn new skills</b><br><span class="small">Discover ways to grow.</span></p>
   </div>
 </aside>
 
 </div>
 
-<!-- MOBILE NAVIGATION -->
-<nav class="mobile-nav">
-  <button onclick="showSection('HOME')">⌂<span>Home</span></button>
-  <button onclick="showSection('VIBE')">♫<span>Vibe</span></button>
-  <button onclick="showSection('CIRCLE')">◎<span>Circle</span></button>
-  <button onclick="showSection('OPPORTUNITIES')">✦<span>Jobs</span></button>
-  <button onclick="showSection('MARKET')">▣<span>Market</span></button>
-</nav>
-
-<div id="notice"></div>
+<footer>AYANET DAILY © 2026 · Your world. Your people. Your next move.</footer>
 
 <script>
-const samplePosts = [
- {
-  name:"AYANET DAILY",
-  initials:"A",
-  time:"Today's highlight",
-  category:"PULSE",
-  text:"Welcome to AYANET DAILY! 🇰🇪 This is where Kenyan youth can discover what's happening, share ideas and find opportunities. What would you like to see here?"
- },
- {
-  name:"Youth Community",
-  initials:"YC",
-  time:"Community discussion",
-  category:"CIRCLE",
-  text:"If you were given KSh 10,000 today to start a small business, what would you do with it? Tell us your idea!"
- },
- {
-  name:"AYANET VIBE",
-  initials:"V",
-  time:"Today's inspiration",
-  category:"VIBE",
-  text:"Your background does not determine your destination. Keep learning, keep building and keep moving forward. 💪"
- },
- {
-  name:"AYANET OPPORTUNITIES",
-  initials:"O",
-  time:"Explore",
-  category:"OPPORTUNITIES",
-  text:"Looking for work, attachments or a chance to learn a new skill? AYANET is being built to help young people discover opportunities."
- },
- {
-  name:"AYANET MARKET",
-  initials:"M",
-  time:"Explore",
-  category:"MARKET",
-  text:"Have a product or service to offer? AYANET MARKET will help young entrepreneurs connect with potential customers."
- }
-];
+let selectedFile = null;
+let selectedType = null;
+let previewUrl = null;
 
-let posts = [...samplePosts];
-let currentFilter = "ALL";
+const photoInput = document.getElementById("photoInput");
+const videoInput = document.getElementById("videoInput");
 
-function notify(message) {
- const n=document.getElementById("notice");
- n.textContent=message;
- n.style.display="block";
- clearTimeout(window.noticeTimer);
- window.noticeTimer=setTimeout(()=>n.style.display="none",3000);
+function chooseFile(file,type) {
+  if (!file) return;
+
+  if (type === "photo" && !file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (type === "video" && !file.type.startsWith("video/")) {
+    alert("Please select a video.");
+    return;
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    alert("Please choose a file smaller than 50 MB for this preview.");
+    return;
+  }
+
+  selectedFile = file;
+  selectedType = type;
+
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(file);
+
+  const preview = document.getElementById("preview");
+  preview.style.display = "block";
+
+  if (type === "photo") {
+    preview.innerHTML = '<img alt="Photo preview">';
+    preview.querySelector("img").src = previewUrl;
+  } else {
+    preview.innerHTML = '<video controls playsinline></video>';
+    preview.querySelector("video").src = previewUrl;
+  }
 }
 
-function renderPosts() {
- const feed=document.getElementById("feed");
- const visible=posts.filter(p=>currentFilter==="ALL" || p.category===currentFilter);
+photoInput.addEventListener("change", function() {
+  chooseFile(this.files[0],"photo");
+  videoInput.value = "";
+});
 
- if(!visible.length) {
-  feed.innerHTML='<div class="card empty">No posts in this section yet. Be the first to start a conversation!</div>';
-  return;
- }
+videoInput.addEventListener("change", function() {
+  chooseFile(this.files[0],"video");
+  photoInput.value = "";
+});
 
- feed.innerHTML=visible.map((p,index)=>`
-  <article class="card post">
-   <div class="post-top">
-    <div class="avatar">${escapeHTML(p.initials)}</div>
-    <div>
-     <div class="post-name">${escapeHTML(p.name)}</div>
-     <div class="small">${escapeHTML(p.time)} · Kenya</div>
-    </div>
-    <div style="margin-left:auto"><span class="post-tag">${escapeHTML(p.category)}</span></div>
-   </div>
-   <div class="post-content">${escapeHTML(p.text).replace(/\n/g,"<br>")}</div>
-   <div class="post-actions">
-    <button onclick="likePost(this)">♡ Like</button>
-    <button onclick="notify('Comments will be available when accounts are connected.')">◯ Comment</button>
-    <button onclick="sharePost('${encodeURIComponent(p.text)}')">↗ Share</button>
-   </div>
-  </article>
- `).join("");
-}
+function publishPost() {
+  const caption = document.getElementById("caption").value.trim();
+  const category = document.getElementById("category").value;
 
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+  if (!caption && !selectedFile) {
+    alert("Write something or choose a photo or video first.");
+    return;
+  }
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const header = document.createElement("div");
+  header.className = "post-header";
+  header.innerHTML = '<div class="avatar">Y</div><div><div class="post-name">AYANET MEMBER</div><div class="post-time">Just now · ' + category + '</div></div>';
+  card.appendChild(header);
+
+  if (caption) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = caption;
+    card.appendChild(paragraph);
+  }
+
+  if (selectedFile && previewUrl) {
+    const media = document.createElement("div");
+    media.className = "post-media";
+
+    let element;
+    if (selectedType === "photo") {
+      element = document.createElement("img");
+      element.alt = "Uploaded photo";
+    } else {
+      element = document.createElement("video");
+      element.controls = true;
+      element.playsInline = true;
+    }
+
+    element.src = previewUrl;
+    media.appendChild(element);
+    card.appendChild(media);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "post-actions";
+  actions.innerHTML = '<button onclick="likePost(this)">♡ Like</button><button onclick="toggleComment(this)">◯ Comment</button><button onclick="sharePost()">↗ Share</button>';
+  card.appendChild(actions);
+
+  const comments = document.createElement("div");
+  comments.className = "comment-area";
+  comments.innerHTML = '<input placeholder="Write a comment..." onkeydown="sendComment(event,this)"><p class="small"></p>';
+  card.appendChild(comments);
+
+  document.getElementById("feed").prepend(card);
+
+  document.getElementById("caption").value = "";
+  document.getElementById("preview").innerHTML = "";
+  document.getElementById("preview").style.display = "none";
+  photoInput.value = "";
+  videoInput.value = "";
+  selectedFile = null;
+  selectedType = null;
+  previewUrl = null;
+
+  alert("Your post has been added to this device's preview feed!");
 }
 
 function likePost(button) {
- button.classList.toggle("liked");
- button.textContent=button.classList.contains("liked")?"♥ Liked":"♡ Like";
+  button.classList.toggle("liked");
+  button.textContent = button.classList.contains("liked") ? "♥ Liked" : "♡ Like";
 }
 
-function sharePost(text) {
- const content=decodeURIComponent(text);
- if(navigator.share) {
-  navigator.share({title:"AYANET DAILY",text:content}).catch(()=>{});
- } else if(navigator.clipboard) {
-  navigator.clipboard.writeText(content).then(()=>notify("Post copied!"));
- } else {
-  notify("Sharing will be available on supported devices.");
- }
+function toggleComment(button) {
+  const area = button.parentElement.nextElementSibling;
+  area.style.display = area.style.display === "block" ? "none" : "block";
 }
 
-function addPost() {
- const field=document.getElementById("postText");
- const text=field.value.trim();
- if(!text) {
-  notify("Please write something before sharing.");
-  return;
- }
- posts.unshift({
-  name:"Demo Member",
-  initials:"D",
-  time:"Just now",
-  category:document.getElementById("postCategory").value,
-  text:text
- });
- field.value="";
- currentFilter="ALL";
- document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",i===0));
- renderPosts();
- notify("Demo post added to this preview!");
+function sendComment(event,input) {
+  if (event.key === "Enter" && input.value.trim()) {
+    const message = document.createElement("span");
+    message.textContent = "Comment preview: " + input.value;
+    input.parentElement.querySelector("p").appendChild(message);
+    input.value = "";
+  }
+}
+
+function sharePost() {
+  if (navigator.share) {
+    navigator.share({
+      title:"AYANET DAILY",
+      text:"Discover AYANET DAILY!"
+    }).catch(function(){});
+  } else {
+    alert("AYANET DAILY - Your world. Your people. Your next move.");
+  }
 }
 
 function vote(button) {
- document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
- notify("Thank you for participating in our demo poll!");
+  document.getElementById("voteMessage").textContent =
+    "Your choice: " + button.textContent + " (local preview only)";
 }
 
-function filterPosts(category,button) {
- currentFilter=category;
- document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
- if(button) button.classList.add("active");
- else {
-  const tabs=[...document.querySelectorAll(".tab")];
-  tabs.forEach(t=>t.classList.toggle("active",t.textContent.trim()==="For you" && category==="HOME"));
- }
- renderPosts();
+function showSection(name,button) {
+  document.querySelectorAll("nav button").forEach(function(b) {
+    b.classList.remove("active");
+  });
+  if (button) button.classList.add("active");
+
+  if (name === "Home") {
+    document.getElementById("feed").scrollIntoView({behavior:"smooth"});
+  } else {
+    alert(name + " is part of AYANET DAILY. We will build this section in the next stages.");
+  }
 }
-
-function showSection(section,element) {
- currentFilter=section==="HOME"?"ALL":section;
- document.querySelectorAll(".menu-item").forEach(m=>m.classList.remove("active"));
- if(element) element.classList.add("active");
-
- const tab=[...document.querySelectorAll(".tab")].find(t=>
-  t.textContent.trim().toUpperCase()===section ||
-  (section==="HOME" && t.textContent.trim()==="For you")
- );
- document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
- if(tab) tab.classList.add("active");
-
- renderPosts();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-renderPosts();
 </script>
 
 </body>
