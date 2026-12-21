@@ -11,10 +11,10 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
 header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.brand{font-size:23px;font-weight:900;letter-spacing:1px}
+.brand{font-size:23px;font-weight:900}
 .tagline{font-size:10px;color:#e7c978;margin-top:5px}
-.profile{background:var(--gold);padding:10px 13px;border-radius:22px;font-weight:bold}
-nav{background:white;display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0}
+.profile{background:var(--gold);padding:10px 13px;border-radius:22px;font-weight:bold;cursor:pointer}
+nav{background:white;display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}
 nav button{border:0;background:#f1f4f9;padding:11px 15px;border-radius:22px;font-weight:bold;cursor:pointer;color:var(--navy)}
 nav button.active,nav button:hover{background:var(--navy);color:white}
 .container{max-width:1150px;margin:24px auto;padding:0 15px;display:grid;grid-template-columns:220px minmax(0,620px) 220px;gap:18px}
@@ -27,7 +27,8 @@ h2,h3{color:var(--navy)}
 .side-link:hover{color:var(--gold)}
 .question{background:#fff8e8;padding:16px;border-radius:12px;margin-bottom:18px}
 .question button{background:white;border:1px solid #e5d4a8;padding:10px;margin:5px 4px 0 0;border-radius:20px;cursor:pointer}
-textarea{width:100%;min-height:85px;border:1px solid #dce3ed;border-radius:10px;padding:13px;font:inherit}
+textarea,input,select{font:inherit}
+textarea{width:100%;min-height:85px;border:1px solid #dce3ed;border-radius:10px;padding:13px}
 .uploads{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .upload-label{background:#f1f4f9;color:var(--navy);padding:11px 14px;border-radius:9px;font-weight:bold;cursor:pointer}
 .upload-label input{display:none}
@@ -35,7 +36,8 @@ textarea{width:100%;min-height:85px;border:1px solid #dce3ed;border-radius:10px;
 .preview{display:none;margin:12px 0}
 .preview img,.preview video{width:100%;max-height:350px;object-fit:contain;border-radius:12px;background:#111}
 .post-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;font-weight:bold}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;font-weight:bold;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .post-name{font-weight:bold;color:var(--navy)}
 .post-time{font-size:12px;color:#718096;margin-top:4px}
 .post-media img,.post-media video{width:100%;max-height:450px;object-fit:contain;border-radius:12px;background:#111;margin-top:10px}
@@ -44,28 +46,31 @@ textarea{width:100%;min-height:85px;border:1px solid #dce3ed;border-radius:10px;
 .post-actions button.liked{color:#c62828}
 .small{font-size:13px;color:#718096}
 footer{text-align:center;padding:25px;color:#718096}
-.hidden{display:none!important}
-
-/* FULL SCREEN VIBE */
-#vibeScreen{display:none;position:fixed;inset:0;background:#050505;z-index:100;overflow:hidden;color:white}
+.screen{display:none;max-width:600px;margin:35px auto;padding:15px}
+.screen.active{display:block}
+.form-card{background:white;border-radius:16px;padding:25px;box-shadow:0 2px 12px #10264b12}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #dce3ed;border-radius:9px}
+.form-card label{font-weight:bold;color:var(--navy);font-size:14px}
+.form-card h1{color:var(--navy)}
+.notice{background:#fff7e5;padding:12px;border-radius:9px;font-size:13px;color:#684d16;line-height:1.5}
+.profile-photo{width:95px;height:95px;border-radius:50%;background:#e8edf5;display:grid;place-items:center;font-size:35px;overflow:hidden;margin:10px auto}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+#vibeScreen{display:none;position:fixed;inset:0;background:#050505;z-index:100;color:white}
 #vibeScreen.open{display:block}
-.vibeTop{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#0009,transparent)}
+.vibeTop{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px;display:flex;justify-content:space-between;background:linear-gradient(#0009,transparent)}
 .vibeLogo{font-size:20px;font-weight:900}
 .vibeLogo span{color:#e5bd60}
 .vibeTop button{background:#ffffff22;color:white;border:1px solid #ffffff55;padding:9px 13px;border-radius:20px}
-#vibeFeed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain}
+#vibeFeed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
 .vibeItem{height:100dvh;min-height:100dvh;position:relative;scroll-snap-align:start;background:#171717;display:flex;align-items:center;justify-content:center}
 .vibeItem video{width:100%;height:100%;object-fit:contain;background:#080808}
-.vibeInfo{position:absolute;left:17px;right:85px;bottom:30px;z-index:2;text-shadow:0 2px 5px #000}
-.vibeInfo strong{font-size:16px}
-.vibeInfo p{font-size:14px;line-height:1.4}
-.vibeActions{position:absolute;right:15px;bottom:90px;display:flex;flex-direction:column;gap:20px;z-index:3;align-items:center}
-.vibeActions button{border:0;background:#0006;color:white;font-size:25px;border-radius:50%;width:49px;height:49px;cursor:pointer}
-.vibeActions small{font-size:11px}
-.vibeEmpty{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.vibeInfo{position:absolute;left:17px;right:85px;bottom:30px;text-shadow:0 2px 5px #000}
+.vibeInfo p{font-size:14px}
+.vibeActions{position:absolute;right:15px;bottom:90px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.vibeActions button{border:0;background:#0008;color:white;font-size:24px;border-radius:50%;width:49px;height:49px;cursor:pointer}
+.vibeEmpty{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
 .vibeEmpty h2{color:white}
 .vibeEmpty p{color:#ccc;max-width:300px;line-height:1.5}
-.vibeCreate{background:var(--gold);border:0;border-radius:25px;padding:14px 22px;color:white;font-weight:bold;font-size:15px}
 @media(max-width:850px){.container{grid-template-columns:1fr;max-width:650px}.left,.right{display:none}header{padding:13px}.brand{font-size:20px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}
 </style>
 </head>
@@ -73,28 +78,29 @@ footer{text-align:center;padding:25px;color:#718096}
 
 <header>
  <div><div class="brand">AYANET DAILY</div><div class="tagline">YOUR WORLD. YOUR PEOPLE. YOUR NEXT MOVE.</div></div>
- <div class="profile">👤 My profile</div>
+ <div class="profile" onclick="showProfile()">👤 <span id="headerName">Join AYANET</span></div>
 </header>
 
 <nav>
  <button class="active" onclick="showHome(this)">⌂ Home</button>
  <button onclick="openVibe(this)">♫ VIBE</button>
- <button onclick="showOther('Pulse',this)">◉ PULSE</button>
- <button onclick="showOther('Circle',this)">◎ CIRCLE</button>
- <button onclick="showOther('Opportunities',this)">✦ OPPORTUNITIES</button>
- <button onclick="showOther('Market',this)">▣ MARKET</button>
+ <button onclick="showOther('PULSE',this)">◉ PULSE</button>
+ <button onclick="showOther('CIRCLE',this)">◎ CIRCLE</button>
+ <button onclick="showOther('OPPORTUNITIES',this)">✦ OPPORTUNITIES</button>
+ <button onclick="showOther('MARKET',this)">▣ MARKET</button>
 </nav>
 
+<div id="homeScreen">
 <div class="container">
 <aside class="left">
  <div class="panel">
   <h3>Explore AYANET</h3>
   <div class="side-link" onclick="showHome()">⌂ Home</div>
   <div class="side-link" onclick="openVibe()">♫ Videos and photos</div>
-  <div class="side-link" onclick="showOther('Pulse')">◉ Kenya updates</div>
-  <div class="side-link" onclick="showOther('Circle')">◎ Communities</div>
-  <div class="side-link" onclick="showOther('Opportunities')">✦ Opportunities</div>
-  <div class="side-link" onclick="showOther('Market')">▣ Marketplace</div>
+  <div class="side-link" onclick="showOther('PULSE')">◉ Kenya updates</div>
+  <div class="side-link" onclick="showOther('CIRCLE')">◎ Communities</div>
+  <div class="side-link" onclick="showOther('OPPORTUNITIES')">✦ Opportunities</div>
+  <div class="side-link" onclick="showOther('MARKET')">▣ Marketplace</div>
  </div>
  <div class="panel"><h3>Your community</h3><p class="small">Discover people and activities across Kenya.</p>📍 Kenya communities</div>
 </aside>
@@ -129,7 +135,7 @@ footer{text-align:center;padding:25px;color:#718096}
   </div>
   <div class="preview" id="preview"></div>
   <button class="primary" onclick="publishPost()">Share post ↗</button>
-  <p class="small">Posts are currently previews on this device. Shared online posting comes in a later stage.</p>
+  <p class="small">Current posts are previews on this device.</p>
  </div>
  <div id="feed">
   <article class="card">
@@ -146,10 +152,63 @@ footer{text-align:center;padding:25px;color:#718096}
  <div class="panel"><h3>💡 Opportunities</h3><p><b>Discover local jobs</b><br><span class="small">Find opportunities in your community.</span></p><p><b>Learn new skills</b></p></div>
 </aside>
 </div>
+</div>
+
+<!-- REGISTRATION SCREEN -->
+<section class="screen" id="registerScreen">
+ <div class="form-card">
+  <h1>Join AYANET DAILY 🎉</h1>
+  <p>Meet your people. Share your talent. Discover your next move.</p>
+  <form id="registerForm">
+   <label>Full name</label>
+   <input id="fullName" required maxlength="70" placeholder="Enter your name">
+   <label>Choose a username</label>
+   <input id="username" required maxlength="25" pattern="[A-Za-z0-9_]{3,25}" placeholder="Example: youngstar25">
+   <label>Email address</label>
+   <input id="email" type="email" required placeholder="Enter your email">
+   <label>County</label>
+   <select id="county" required>
+    <option value="">Select your county</option>
+    <option>Mombasa</option><option>Kwale</option><option>Kilifi</option><option>Tana River</option>
+    <option>Lamu</option><option>Taita Taveta</option><option>Garissa</option><option>Wajir</option>
+    <option>Mandera</option><option>Marsabit</option><option>Isiolo</option><option>Meru</option>
+    <option>Tharaka Nithi</option><option>Embu</option><option>Kitui</option><option>Machakos</option>
+    <option>Makueni</option><option>Nyandarua</option><option>Nyeri</option><option>Kirinyaga</option>
+    <option>Murang'a</option><option>Kiambu</option><option>Turkana</option><option>West Pokot</option>
+    <option>Samburu</option><option>Trans Nzoia</option><option>Uasin Gishu</option><option>Elgeyo Marakwet</option>
+    <option>Nandi</option><option>Baringo</option><option>Laikipia</option><option>Nakuru</option>
+    <option>Narok</option><option>Kajiado</option><option>Kericho</option><option>Bomet</option>
+    <option>Kakamega</option><option>Vihiga</option><option>Bungoma</option><option>Busia</option>
+    <option>Siaya</option><option>Kisumu</option><option>Homa Bay</option><option>Migori</option>
+    <option>Kisii</option><option>Nyamira</option><option>Nairobi</option>
+   </select>
+   <label>Short description about yourself</label>
+   <textarea id="bio" maxlength="180" placeholder="Tell Kenya a little about yourself"></textarea>
+   <label>Profile photo (optional)</label>
+   <input id="registerPhoto" type="file" accept="image/*">
+   <div class="notice">This is currently a registration preview. Your information is not yet being sent to a secure account server. We will connect real registration and login before opening membership to the public.</div>
+   <p><button class="primary" type="submit">Create profile preview</button></p>
+  </form>
+  <button onclick="showHome()" style="border:0;background:none;color:#10264b;cursor:pointer">← Back to home</button>
+ </div>
+</section>
+
+<!-- PROFILE SCREEN -->
+<section class="screen" id="profileScreen">
+ <div class="form-card" style="text-align:center">
+  <div class="profile-photo" id="profilePhoto">👤</div>
+  <h1 id="profileFullName">My profile</h1>
+  <p id="profileUsername" class="small"></p>
+  <p id="profileCounty"></p>
+  <p id="profileBio"></p>
+  <div class="notice">This is a local profile preview, not yet a public account.</div>
+  <p><button class="primary" onclick="showHome()">Return to AYANET DAILY</button></p>
+  <button onclick="showRegister()" style="border:0;background:none;color:#10264b;cursor:pointer">Edit profile preview</button>
+ </div>
+</section>
 
 <footer>AYANET DAILY © 2026 · Your world. Your people. Your next move.</footer>
 
-<!-- FULL SCREEN VIBE VIDEO FEED -->
 <section id="vibeScreen">
  <div class="vibeTop">
   <div class="vibeLogo">AYANET <span>VIBE</span></div>
@@ -160,38 +219,79 @@ footer{text-align:center;padding:25px;color:#718096}
  </div>
  <input id="vibeUpload" type="file" accept="video/*" hidden>
  <div id="vibeFeed">
-  <div class="vibeItem">
-   <div class="vibeEmpty">
-    <div style="font-size:55px">🎬</div>
-    <h2>Welcome to AYANET VIBE</h2>
-    <p>Your next favourite video could come from someone in your own community. Upload a video and start the feed!</p>
-    <button class="vibeCreate" onclick="document.getElementById('vibeUpload').click()">＋ Upload your first video</button>
-    <p class="small">Swipe up to discover more videos once they are added.</p>
-   </div>
-  </div>
+  <div class="vibeItem"><div class="vibeEmpty"><div style="font-size:55px">🎬</div><h2>Welcome to AYANET VIBE</h2><p>Upload a video and start discovering your own video feed.</p><button class="primary" onclick="document.getElementById('vibeUpload').click()">＋ Upload your first video</button></div></div>
  </div>
 </section>
 
 <script>
 let selectedFile=null,selectedType=null,previewUrl=null;
 let vibeVideos=[];
+let member=null;
+
+function showOnly(id){
+ document.getElementById("homeScreen").style.display="none";
+ document.getElementById("registerScreen").classList.remove("active");
+ document.getElementById("profileScreen").classList.remove("active");
+ document.getElementById(id).classList.add("active");
+ closeVibe();
+ window.scrollTo(0,0);
+}
+function showHome(button){
+ document.getElementById("homeScreen").style.display="block";
+ document.getElementById("registerScreen").classList.remove("active");
+ document.getElementById("profileScreen").classList.remove("active");
+ closeVibe();
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+}
+function showRegister(){showOnly("registerScreen")}
+function showProfile(){
+ if(!member){showRegister();return}
+ showOnly("profileScreen");
+}
+document.getElementById("headerName").textContent="Join AYANET";
+document.querySelector(".profile").onclick=showProfile;
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ member={
+  name:document.getElementById("fullName").value.trim(),
+  username:document.getElementById("username").value.trim(),
+  email:document.getElementById("email").value.trim(),
+  county:document.getElementById("county").value,
+  bio:document.getElementById("bio").value.trim()
+ };
+ document.getElementById("profileFullName").textContent=member.name;
+ document.getElementById("profileUsername").textContent="@"+member.username;
+ document.getElementById("profileCounty").textContent="📍 "+member.county+", Kenya";
+ document.getElementById("profileBio").textContent=member.bio;
+ document.getElementById("headerName").textContent=member.username;
+ const file=document.getElementById("registerPhoto").files[0];
+ const photo=document.getElementById("profilePhoto");
+ photo.innerHTML="👤";
+ if(file){
+  if(!file.type.startsWith("image/")){alert("Please choose an image.");return}
+  const img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  photo.innerHTML="";photo.appendChild(img);
+ }
+ showProfile();
+ alert("Your profile preview has been created on this device. Real online registration is the next connection stage.");
+});
 
 const photoInput=document.getElementById("photoInput");
 const videoInput=document.getElementById("videoInput");
-
 function chooseFile(file,type){
  if(!file)return;
  if(type==="photo"&&!file.type.startsWith("image/")){alert("Choose an image.");return}
  if(type==="video"&&!file.type.startsWith("video/")){alert("Choose a video.");return}
- if(file.size>50*1024*1024){alert("Please choose a file smaller than 50 MB for this preview.");return}
+ if(file.size>50*1024*1024){alert("Choose a file smaller than 50 MB.");return}
  selectedFile=file;selectedType=type;
  if(previewUrl)URL.revokeObjectURL(previewUrl);
  previewUrl=URL.createObjectURL(file);
- const p=document.getElementById("preview");
- p.style.display="block";
- p.innerHTML="";
- const el=document.createElement(type==="photo"?"img":"video");
- el.src=previewUrl;
+ const p=document.getElementById("preview");p.style.display="block";p.innerHTML="";
+ const el=document.createElement(type==="photo"?"img":"video");el.src=previewUrl;
  if(type==="video"){el.controls=true;el.playsInline=true}
  p.appendChild(el);
 }
@@ -209,8 +309,8 @@ function publishPost(){
  if(caption){const p=document.createElement("p");p.textContent=caption;card.appendChild(p)}
  if(selectedFile&&previewUrl){
   const media=document.createElement("div");media.className="post-media";
-  const el=document.createElement(selectedType==="photo"?"img":"video");
-  el.src=previewUrl;if(selectedType==="video"){el.controls=true;el.playsInline=true}
+  const el=document.createElement(selectedType==="photo"?"img":"video");el.src=previewUrl;
+  if(selectedType==="video"){el.controls=true;el.playsInline=true}
   media.appendChild(el);card.appendChild(media);
   if(selectedType==="video")addVibeVideo(selectedFile,caption);
  }
@@ -221,39 +321,35 @@ function publishPost(){
  document.getElementById("preview").innerHTML="";
  document.getElementById("preview").style.display="none";
  photoInput.value="";videoInput.value="";selectedFile=null;selectedType=null;previewUrl=null;
- alert("Your post has been added to this device's preview feed.");
+ alert("Post added to this device's preview feed.");
 }
-
 function addVibeVideo(file,caption){
  const url=URL.createObjectURL(file);
- vibeVideos.push({url:url,caption:caption||"A new video from AYANET DAILY"});
+ vibeVideos.push({url:url,caption:caption||"A new video from AYANET VIBE"});
  renderVibe();
 }
 function renderVibe(){
  const feed=document.getElementById("vibeFeed");feed.innerHTML="";
- if(vibeVideos.length===0){
-  const empty=document.createElement("div");empty.className="vibeItem";
-  empty.innerHTML='<div class="vibeEmpty"><div style="font-size:55px">🎬</div><h2>Welcome to AYANET VIBE</h2><p>Upload a video and discover your own video feed.</p><button class="vibeCreate" onclick="document.getElementById(\'vibeUpload\').click()">＋ Upload your first video</button></div>';
-  feed.appendChild(empty);return;
+ if(!vibeVideos.length){
+  feed.innerHTML='<div class="vibeItem"><div class="vibeEmpty"><h2>Welcome to AYANET VIBE</h2><p>Upload a video to start your feed.</p><button class="primary" onclick="document.getElementById(\'vibeUpload\').click()">＋ Upload video</button></div></div>';return;
  }
- vibeVideos.forEach((item,index)=>{
+ vibeVideos.forEach(item=>{
   const slide=document.createElement("div");slide.className="vibeItem";
-  const video=document.createElement("video");video.src=item.url;video.loop=true;video.muted=true;video.playsInline=true;video.controls=true;
-  slide.appendChild(video);
+  const video=document.createElement("video");video.src=item.url;video.loop=true;video.muted=true;video.playsInline=true;video.controls=true;slide.appendChild(video);
   const info=document.createElement("div");info.className="vibeInfo";
-  info.innerHTML="<strong>AYANET MEMBER</strong>";
-  const caption=document.createElement("p");caption.textContent=item.caption;info.appendChild(caption);slide.appendChild(info);
+  const name=document.createElement("strong");name.textContent=member?"@"+member.username:"AYANET MEMBER";
+  const caption=document.createElement("p");caption.textContent=item.caption;
+  info.appendChild(name);info.appendChild(caption);slide.appendChild(info);
   const actions=document.createElement("div");actions.className="vibeActions";
-  actions.innerHTML='<button onclick="vibeLike(this)">♡</button><small>Like</small><button onclick="vibeComment()">◯</button><small>Comment</small><button onclick="sharePost()">↗</button><small>Share</small>';
+  actions.innerHTML='<button onclick="vibeLike(this)">♡</button><small>Like</small><button onclick="commentPost()">◯</button><small>Comment</small><button onclick="sharePost()">↗</button><small>Share</small>';
   slide.appendChild(actions);feed.appendChild(slide);
  });
 }
 document.getElementById("vibeUpload").addEventListener("change",function(){
  const file=this.files[0];if(!file)return;
- if(!file.type.startsWith("video/")){alert("Please choose a video.");this.value="";return}
- if(file.size>50*1024*1024){alert("Please choose a video smaller than 50 MB.");this.value="";return}
- addVibeVideo(file,"A new video from AYANET VIBE");
- this.value="";
+ if(!file.type.startsWith("video/")){alert("Choose a video.");this.value="";return}
+ if(file.size>50*1024*1024){alert("Choose a video smaller than 50 MB.");this.value="";return}
+ addVibeVideo(file,"A new video from AYANET VIBE");this.value="";
 });
 function openVibe(button){
  document.getElementById("vibeScreen").classList.add("open");
@@ -261,15 +357,7 @@ function openVibe(button){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
 }
-function closeVibe(){
- document.getElementById("vibeScreen").classList.remove("open");
- document.body.style.overflow="";
-}
-function showHome(button){
- closeVibe();window.scrollTo({top:0,behavior:"smooth"});
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
-}
+function closeVibe(){document.getElementById("vibeScreen").classList.remove("open");document.body.style.overflow=""}
 function showOther(name,button){
  closeVibe();
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
@@ -278,8 +366,7 @@ function showOther(name,button){
 }
 function likePost(button){button.classList.toggle("liked");button.textContent=button.classList.contains("liked")?"♥ Liked":"♡ Like"}
 function vibeLike(button){button.textContent=button.textContent==="♡"?"♥":"♡"}
-function commentPost(){alert("Comments will be connected when we build member accounts and shared posting.")}
-function vibeComment(){commentPost()}
+function commentPost(){alert("Comments will be connected with shared accounts in a later stage.")}
 function sharePost(){
  if(navigator.share)navigator.share({title:"AYANET DAILY",text:"Discover AYANET DAILY!"}).catch(()=>{});
  else alert("AYANET DAILY - Your world. Your people. Your next move.");
