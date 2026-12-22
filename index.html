@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10264b">
 <title>AYANET DAILY</title>
-<script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
 <style>
 :root{--navy:#10264b;--gold:#b58b2b;--bg:#f1f4f9}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}.brand{font-size:23px;font-weight:900}.tagline{font-size:10px;color:#e7c978;margin-top:5px}.profile{background:var(--gold);padding:10px 13px;border-radius:22px;font-weight:bold;cursor:pointer}nav{background:white;display:flex;justify-content:center;gap:8px;padding:12px;flex-wrap:wrap}nav button{border:0;background:#f1f4f9;padding:11px 15px;border-radius:22px;font-weight:bold;cursor:pointer;color:var(--navy)}nav button.active,nav button:hover{background:var(--navy);color:white}.container{max-width:1150px;margin:24px auto;padding:0 15px;display:grid;grid-template-columns:220px minmax(0,620px) 220px;gap:18px}.panel,.card{background:white;border-radius:15px;padding:17px;margin-bottom:17px;box-shadow:0 2px 9px #10264b0d}h2,h3{color:var(--navy)}.welcome{background:linear-gradient(130deg,#10264b,#254d7b);color:white;padding:24px;border-radius:16px;margin-bottom:18px}.welcome h1{color:white}.gold{color:#e8c36b}.side-link{padding:12px 6px;border-bottom:1px solid #edf0f5;font-weight:bold;cursor:pointer}.side-link:hover{color:var(--gold)}.question{background:#fff8e8;padding:16px;border-radius:12px;margin-bottom:18px}.question button{background:white;border:1px solid #e5d4a8;padding:10px;margin:5px 4px 0 0;border-radius:20px;cursor:pointer}textarea,input,select{font:inherit}textarea{width:100%;min-height:85px;border:1px solid #dce3ed;border-radius:10px;padding:13px}.uploads{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.upload-label{background:#f1f4f9;color:var(--navy);padding:11px 14px;border-radius:9px;font-weight:bold;cursor:pointer}.upload-label input{display:none}.primary{background:var(--gold);color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}.primary:disabled{opacity:.6;cursor:wait}.preview{display:none;margin:12px 0}.preview img,.preview video{width:100%;max-height:350px;object-fit:contain;border-radius:12px;background:#111}.post-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;font-weight:bold;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.post-name{font-weight:bold;color:var(--navy)}.post-time{font-size:12px;color:#718096;margin-top:4px}.post-media img,.post-media video{width:100%;max-height:450px;object-fit:contain;border-radius:12px;background:#111;margin-top:10px}.post-actions{display:flex;gap:9px;border-top:1px solid #edf0f5;padding-top:12px;margin-top:12px;flex-wrap:wrap}.post-actions button{background:#f1f4f9;border:0;border-radius:20px;padding:9px 13px;cursor:pointer}.post-actions button.liked{color:#c62828}.small{font-size:13px;color:#718096}footer{text-align:center;padding:25px;color:#718096}.screen{display:none;max-width:600px;margin:35px auto;padding:15px}.screen.active{display:block}.form-card{background:white;border-radius:16px;padding:25px;box-shadow:0 2px 12px #10264b12}.form-card input,.form-card select,.form-card textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #dce3ed;border-radius:9px}.form-card label{font-weight:bold;color:var(--navy);font-size:14px}.form-card h1{color:var(--navy)}.notice{background:#fff7e5;padding:12px;border-radius:9px;font-size:13px;color:#684d16;line-height:1.5}.profile-photo{width:95px;height:95px;border-radius:50%;background:#e8edf5;display:grid;place-items:center;font-size:35px;overflow:hidden;margin:10px auto}.profile-photo img{width:100%;height:100%;object-fit:cover}#vibeScreen{display:none;position:fixed;inset:0;background:#050505;z-index:100;color:white}#vibeScreen.open{display:block}.vibeTop{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px;display:flex;justify-content:space-between;background:linear-gradient(#0009,transparent)}.vibeLogo{font-size:20px;font-weight:900}.vibeLogo span{color:#e5bd60}.vibeTop button{background:#ffffff22;color:white;border:1px solid #ffffff55;padding:9px 13px;border-radius:20px}#vibeFeed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}.vibeItem{height:100dvh;min-height:100dvh;position:relative;scroll-snap-align:start;background:#171717;display:flex;align-items:center;justify-content:center}.vibeItem video{width:100%;height:100%;object-fit:contain;background:#080808}.vibeInfo{position:absolute;left:17px;right:85px;bottom:30px;text-shadow:0 2px 5px #000}.vibeInfo p{font-size:14px}.vibeActions{position:absolute;right:15px;bottom:90px;display:flex;flex-direction:column;gap:12px;align-items:center}.vibeActions button{border:0;background:#0008;color:white;font-size:24px;border-radius:50%;width:49px;height:49px;cursor:pointer}.vibeEmpty{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}.vibeEmpty h2{color:white}.vibeEmpty p{color:#ccc;max-width:300px;line-height:1.5}.hidden{display:none!important}.status{font-size:13px;line-height:1.5;margin:10px 0;color:#34445d;white-space:pre-wrap}
 @media(max-width:850px){.container{grid-template-columns:1fr;max-width:650px}.left,.right{display:none}header{padding:13px}.brand{font-size:20px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}
@@ -22,32 +22,277 @@
 <footer>AYANET DAILY © 2026 · Your world. Your people. Your next move.</footer>
 <section id="vibeScreen"><div class="vibeTop"><div class="vibeLogo">AYANET <span>VIBE</span></div><div><button onclick="document.getElementById('vibeUpload').click()">＋ Create</button><button onclick="closeVibe()">✕ Close</button></div></div><input id="vibeUpload" type="file" accept="video/*" hidden><div id="vibeFeed"><div class="vibeItem"><div class="vibeEmpty"><div style="font-size:55px">🎬</div><h2>Welcome to AYANET VIBE</h2><p>Upload a video and start discovering your own video feed.</p><button class="primary" onclick="document.getElementById('vibeUpload').click()">＋ Upload your first video</button></div></div></div></section>
 <script>
-// AYANET DAILY Appwrite connection
-const APPWRITE_ENDPOINT='https://fra.cloud.appwrite.io/v1';
-const APPWRITE_PROJECT_ID='6b265d590020060130cf';
-const DATABASE_ID='6b265f79001a414a0034';
-const MEMBERS_TABLE_ID='6b26e22700011a22ce43';
-const MEDIA_BUCKET_ID='6b2748b50001a3850e59';
-const client=new Appwrite.Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
-const account=new Appwrite.Account(client);
-const tablesDB=new Appwrite.TablesDB(client);
-const storage=new Appwrite.Storage(client);
-const {ID,Query,Permission,Role}=Appwrite;
-let selectedFile=null,selectedType=null,previewUrl=null,vibeVideos=[],member=null,currentUser=null;
-function showOnly(id){document.getElementById('homeScreen').style.display='none';document.getElementById('registerScreen').classList.remove('active');document.getElementById('profileScreen').classList.remove('active');document.getElementById(id).classList.add('active');closeVibe();window.scrollTo(0,0)}
-function showHome(button){document.getElementById('homeScreen').style.display='block';document.getElementById('registerScreen').classList.remove('active');document.getElementById('profileScreen').classList.remove('active');closeVibe();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');window.scrollTo(0,0)}
-function showRegister(){showOnly('registerScreen')}
-function showProfile(){if(!currentUser){showRegister();return}showOnly('profileScreen')}
-function setStatus(id,message,isError=false){const el=document.getElementById(id);if(el){el.textContent=message;el.style.color=isError?'#a22':'#245b37'}}
-function explainError(error){const msg=(error&&error.message)||String(error);if(/already exists|user.*exists/i.test(msg))return 'This email may already have an account. Please use the sign-in form.';if(/permission|unauthorized|row.*create|not authorized/i.test(msg))return 'Appwrite blocked saving the profile. The member table needs authenticated-user CREATE permission, with row-level security ON. Your account may already have been created; try signing in.';if(/network|fetch|cors/i.test(msg))return 'Connection problem. Check your internet and confirm the AYANET DAILY Web platform hostname is registered in Appwrite.';return msg}
-async function loadMember(){if(!currentUser)return;try{const result=await tablesDB.listRows({databaseId:DATABASE_ID,tableId:MEMBERS_TABLE_ID,queries:[Query.equal('userId',[currentUser.$id]),Query.limit(1)]});if(result.rows.length){member=result.rows[0];showMemberProfile()}else{member={userId:currentUser.$id,fullName:currentUser.name||'AYANET Member',username:(currentUser.email||'member').split('@')[0],county:'',bio:'',profilePhoto:''};setStatus('loginStatus','You are signed in, but your AYANET profile row has not been saved yet. Please contact the site administrator to check member-table CREATE permission.',true)}}catch(error){setStatus('loginStatus','Signed in, but could not load your profile: '+explainError(error),true)}}
-function showMemberProfile(){if(!member)return;document.getElementById('profileFullName').textContent=member.fullName||currentUser.name||'AYANET Member';document.getElementById('profileUsername').textContent=member.username?'@'+member.username:'';document.getElementById('profileCounty').textContent=member.county?'📍 '+member.county+', Kenya':'';document.getElementById('profileBio').textContent=member.bio||'';const photo=document.getElementById('profilePhoto');photo.textContent='👤';if(member.profilePhoto){const img=document.createElement('img');img.src=member.profilePhoto;img.alt='Profile photo';photo.textContent='';photo.appendChild(img)}document.getElementById('headerName').textContent=member.username||member.fullName||'My account';document.getElementById('postStatus').textContent='Signed in as @'+(member.username||'member')+'. Post publishing will be connected in the next stage.'}
-document.getElementById('registerForm').addEventListener('submit',async function(e){e.preventDefault();const name=document.getElementById('fullName').value.trim(),username=document.getElementById('username').value.trim(),email=document.getElementById('email').value.trim().toLowerCase(),password=document.getElementById('password').value,confirm=document.getElementById('confirmPassword').value,county=document.getElementById('county').value,bio=document.getElementById('bio').value.trim();if(password!==confirm){setStatus('registerStatus','The passwords do not match.',true);return}if(password.length<8){setStatus('registerStatus','Use a password with at least 8 characters.',true);return}const btn=document.getElementById('registerButton');btn.disabled=true;setStatus('registerStatus','Creating your secure AYANET account...');try{const newUser=await account.create({userId:ID.unique(),email,password,name});await account.createEmailPasswordSession({email,password});currentUser=await account.get();let profilePhoto='';const photoFile=document.getElementById('registerPhoto').files[0];if(photoFile){if(!photoFile.type.startsWith('image/'))throw new Error('Please select an image for your profile photo.');if(photoFile.size>10*1024*1024)throw new Error('Profile photo must be smaller than 10 MB.');try{const uploaded=await storage.createFile({bucketId:MEDIA_BUCKET_ID,fileId:ID.unique(),file:photoFile,permissions:[Permission.read(Role.user(currentUser.$id)),Permission.update(Role.user(currentUser.$id)),Permission.delete(Role.user(currentUser.$id))]});profilePhoto=storage.getFileView({bucketId:MEDIA_BUCKET_ID,fileId:uploaded.$id}).toString()}catch(photoError){console.warn('Profile photo upload did not complete:',photoError);setStatus('registerStatus','Account created. Profile photo upload was not available; continuing without it. '+explainError(photoError),true)}}const data={userId:currentUser.$id,fullName:name,username:username,county:county,bio:bio,profilePhoto:profilePhoto};try{const row=await tablesDB.createRow({databaseId:DATABASE_ID,tableId:MEMBERS_TABLE_ID,rowId:ID.unique(),data,permissions:[Permission.read(Role.user(currentUser.$id)),Permission.update(Role.user(currentUser.$id)),Permission.delete(Role.user(currentUser.$id))]});member=row;setStatus('registerStatus','Your AYANET account and member profile were created successfully.');showMemberProfile();showOnly('profileScreen')}catch(rowError){setStatus('registerStatus','Your login account was created, but saving your profile was blocked. '+explainError(rowError)+'\nDo not register again; try signing in with the same email and password.',true);console.error(rowError)} }catch(error){setStatus('registerStatus',explainError(error),true);console.error(error)}finally{btn.disabled=false}});
-document.getElementById('loginForm').addEventListener('submit',async function(e){e.preventDefault();const email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,btn=document.getElementById('loginButton');btn.disabled=true;setStatus('loginStatus','Signing in...');try{await account.createEmailPasswordSession({email,password});currentUser=await account.get();await loadMember();if(member&&member.userId===currentUser.$id)showOnly('profileScreen')}catch(error){setStatus('loginStatus',explainError(error),true);console.error(error)}finally{btn.disabled=false}});
-async function signOut(){try{await account.deleteSession({sessionId:'current'})}catch(e){}currentUser=null;member=null;document.getElementById('headerName').textContent='Join AYANET';document.getElementById('postStatus').textContent='Sign in to publish posts to AYANET DAILY.';showHome();alert('You have signed out.')}
-(async function restoreSession(){try{currentUser=await account.get();await loadMember();if(member&&member.userId===currentUser.$id)showMemberProfile()}catch(e){currentUser=null}})();
-const photoInput=document.getElementById('photoInput'),videoInput=document.getElementById('videoInput');function chooseFile(file,type){if(!file)return;if(type==='photo'&&!file.type.startsWith('image/')){alert('Choose an image.');return}if(type==='video'&&!file.type.startsWith('video/')){alert('Choose a video.');return}if(file.size>50*1024*1024){alert('Choose a file smaller than 50 MB.');return}selectedFile=file;selectedType=type;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);const p=document.getElementById('preview');p.style.display='block';p.innerHTML='';const el=document.createElement(type==='photo'?'img':'video');el.src=previewUrl;if(type==='video'){el.controls=true;el.playsInline=true}p.appendChild(el)}photoInput.addEventListener('change',function(){chooseFile(this.files[0],'photo');videoInput.value=''});videoInput.addEventListener('change',function(){chooseFile(this.files[0],'video');photoInput.value=''});
-function publishPost(){if(!currentUser){alert('Please create an AYANET account or sign in before publishing.');showRegister();return}alert('Your account is connected. Online post publishing and media uploads are the next development stage; this button is not yet saving posts online.');}
-function addVibeVideo(file,caption){const url=URL.createObjectURL(file);vibeVideos.push({url,caption:caption||'A new video from AYANET VIBE'});renderVibe()}function renderVibe(){const feed=document.getElementById('vibeFeed');feed.innerHTML='';if(!vibeVideos.length){feed.innerHTML='<div class="vibeItem"><div class="vibeEmpty"><h2>Welcome to AYANET VIBE</h2><p>Upload a video to start your feed.</p><button class="primary" onclick="document.getElementById(\'vibeUpload\').click()">＋ Upload video</button></div></div>';return}vibeVideos.forEach(item=>{const slide=document.createElement('div');slide.className='vibeItem';const video=document.createElement('video');video.src=item.url;video.loop=true;video.muted=true;video.playsInline=true;video.controls=true;slide.appendChild(video);const info=document.createElement('div');info.className='vibeInfo';const name=document.createElement('strong');name.textContent=member?'@'+member.username:'AYANET MEMBER';const caption=document.createElement('p');caption.textContent=item.caption;info.appendChild(name);info.appendChild(caption);slide.appendChild(info);const actions=document.createElement('div');actions.className='vibeActions';actions.innerHTML='<button onclick="vibeLike(this)">♡</button><small>Like</small><button onclick="commentPost()">◯</button><small>Comment</small><button onclick="sharePost()">↗</button><small>Share</small>';slide.appendChild(actions);feed.appendChild(slide)})}
-document.getElementById('vibeUpload').addEventListener('change',function(){const file=this.files[0];if(!file)return;if(!file.type.startsWith('video/')){alert('Choose a video.');this.value='';return}if(file.size>50*1024*1024){alert('Choose a video smaller than 50 MB.');this.value='';return}addVibeVideo(file,'A new video from AYANET VIBE');this.value=''});function openVibe(button){document.getElementById('vibeScreen').classList.add('open');document.body.style.overflow='hidden';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active')}function closeVibe(){document.getElementById('vibeScreen').classList.remove('open');document.body.style.overflow=''}function showOther(name,button){closeVibe();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');alert(name+' is coming in the next AYANET DAILY development stage.')}function likePost(button){button.classList.toggle('liked');button.textContent=button.classList.contains('liked')?'♥ Liked':'♡ Like'}function vibeLike(button){button.textContent=button.textContent==='♡'?'♥':'♡'}function commentPost(){alert('Comments will be connected with shared accounts in a later stage.')}function sharePost(){if(navigator.share)navigator.share({title:'AYANET DAILY',text:'Discover AYANET DAILY!'}).catch(()=>{});else alert('AYANET DAILY - Your world. Your people. Your next move.')}function vote(button){document.getElementById('voteMessage').textContent='Your choice: '+button.textContent+' (local preview only)'}
+/* AYANET DAILY - Appwrite Web SDK connection
+   Uses the existing project, database, members table and media bucket.
+   No API secret key is used in browser code. */
+const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
+const APPWRITE_PROJECT_ID = '6b265d590020060130cf';
+const DATABASE_ID = '6b265f79001a414a0034';
+const MEMBERS_TABLE_ID = '6b26e22700011a22ce43';
+const MEDIA_BUCKET_ID = '6b2748b50001a3850e59';
+
+let client, account, tablesDB, storage, ID, Query, Permission, Role;
+let appwriteReady = false;
+let selectedFile = null, selectedType = null, previewUrl = null;
+let vibeVideos = [], member = null, currentUser = null;
+
+function setStatus(id, message, isError=false) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = isError ? '#a22' : '#245b37';
+}
+function readableError(error) {
+  const message = (error && error.message) ? error.message : String(error || 'Unknown error');
+  const code = error && error.code ? ' (Appwrite code ' + error.code + ')' : '';
+  if (/already exists|user.*exists|document.*exists|row.*exists/i.test(message)) return 'This account or profile already exists. Please sign in instead.';
+  if (/permission|not authorized|unauthorized|row.*create|missing scope/i.test(message)) return 'Appwrite permission denied. In ayanet_members → Security, keep Row Security ON and grant the Users role CREATE permission at table level. Do not grant public read access. Then try again.' + code;
+  if (/cors|network|failed to fetch|load failed/i.test(message)) return 'Could not reach Appwrite. Check your internet and confirm that k989528-commits.github.io is registered as a Web platform in your Appwrite project.' + code;
+  if (/index|query/i.test(message)) return 'Appwrite could not search the member profile. Check that the userId index exists on ayanet_members.' + code + ' Details: ' + message;
+  return message + code;
+}
+
+try {
+  if (!window.Appwrite) throw new Error('The Appwrite SDK did not load. Check your internet connection and reload this page.');
+  client = new Appwrite.Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
+  account = new Appwrite.Account(client);
+  tablesDB = new Appwrite.TablesDB(client);
+  storage = new Appwrite.Storage(client);
+  ({ ID, Query, Permission, Role } = Appwrite);
+  if (!ID || !Query || !Permission || !Role) throw new Error('The Appwrite SDK loaded, but required SDK features are missing.');
+  appwriteReady = true;
+} catch (error) {
+  console.error('AYANET Appwrite initialization error:', error);
+  setStatus('registerStatus', readableError(error), true);
+  setStatus('loginStatus', readableError(error), true);
+}
+
+function showOnly(id) {
+  document.getElementById('homeScreen').style.display = 'none';
+  document.getElementById('registerScreen').classList.remove('active');
+  document.getElementById('profileScreen').classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  closeVibe(); window.scrollTo(0,0);
+}
+function showHome(button) {
+  document.getElementById('homeScreen').style.display = 'block';
+  document.getElementById('registerScreen').classList.remove('active');
+  document.getElementById('profileScreen').classList.remove('active');
+  closeVibe();
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  window.scrollTo(0,0);
+}
+function showRegister() { showOnly('registerScreen'); }
+function showProfile() {
+  if (!currentUser) { showRegister(); return; }
+  if (!member) { showRegister(); setStatus('registerStatus','You are signed in. Complete the profile form below and submit it to finish setting up your AYANET profile.'); return; }
+  showOnly('profileScreen');
+}
+function showMemberProfile() {
+  if (!member) return;
+  document.getElementById('profileFullName').textContent = member.fullName || currentUser?.name || 'AYANET Member';
+  document.getElementById('profileUsername').textContent = member.username ? '@' + member.username : '';
+  document.getElementById('profileCounty').textContent = member.county ? '📍 ' + member.county + ', Kenya' : '';
+  document.getElementById('profileBio').textContent = member.bio || '';
+  const photo = document.getElementById('profilePhoto');
+  photo.textContent = '👤';
+  if (member.profilePhoto) {
+    const img = document.createElement('img'); img.src = member.profilePhoto; img.alt = 'Profile photo';
+    photo.textContent = ''; photo.appendChild(img);
+  }
+  document.getElementById('headerName').textContent = member.username || member.fullName || 'My account';
+  document.getElementById('postStatus').textContent = 'Signed in as @' + (member.username || 'member') + '. Online post publishing will be connected next.';
+}
+
+async function findExistingMember() {
+  if (!currentUser) return null;
+  // First try a predictable row ID. This avoids needing a database query index.
+  try {
+    return await tablesDB.getRow({ databaseId: DATABASE_ID, tableId: MEMBERS_TABLE_ID, rowId: currentUser.$id });
+  } catch (error) {
+    if (!(error && (error.code === 404 || /not found/i.test(error.message || '')))) throw error;
+  }
+  // Compatibility fallback for profiles created by an earlier version with random row IDs.
+  try {
+    const result = await tablesDB.listRows({
+      databaseId: DATABASE_ID, tableId: MEMBERS_TABLE_ID,
+      queries: [Query.equal('userId', [currentUser.$id]), Query.limit(1)]
+    });
+    return result.rows && result.rows.length ? result.rows[0] : null;
+  } catch (error) {
+    console.warn('Could not search older profile rows:', error);
+    return null;
+  }
+}
+
+async function saveMemberProfile(data) {
+  const existing = await findExistingMember();
+  if (existing) {
+    return await tablesDB.updateRow({
+      databaseId: DATABASE_ID, tableId: MEMBERS_TABLE_ID,
+      rowId: existing.$id, data
+    });
+  }
+  return await tablesDB.createRow({
+    databaseId: DATABASE_ID,
+    tableId: MEMBERS_TABLE_ID,
+    rowId: currentUser.$id,
+    data,
+    permissions: [
+      Permission.read(Role.user(currentUser.$id)),
+      Permission.update(Role.user(currentUser.$id)),
+      Permission.delete(Role.user(currentUser.$id))
+    ]
+  });
+}
+
+async function uploadProfilePhoto(file) {
+  if (!file) return '';
+  if (!file.type.startsWith('image/')) throw new Error('Please choose an image for your profile photo.');
+  if (file.size > 10 * 1024 * 1024) throw new Error('Profile photo must be smaller than 10 MB.');
+  const uploaded = await storage.createFile({
+    bucketId: MEDIA_BUCKET_ID, fileId: ID.unique(), file,
+    permissions: [
+      Permission.read(Role.user(currentUser.$id)),
+      Permission.update(Role.user(currentUser.$id)),
+      Permission.delete(Role.user(currentUser.$id))
+    ]
+  });
+  return String(storage.getFileView({ bucketId: MEDIA_BUCKET_ID, fileId: uploaded.$id }));
+}
+
+const registerForm = document.getElementById('registerForm');
+registerForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!appwriteReady) { setStatus('registerStatus','Appwrite did not load. Check your internet connection, then refresh the page.',true); return; }
+  const name = document.getElementById('fullName').value.trim();
+  const username = document.getElementById('username').value.trim();
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirmPassword').value;
+  const county = document.getElementById('county').value;
+  const bio = document.getElementById('bio').value.trim();
+  const photoFile = document.getElementById('registerPhoto').files[0];
+  if (!/^[A-Za-z0-9_]{3,25}$/.test(username)) { setStatus('registerStatus','Username must be 3–25 characters using letters, numbers or underscore.',true); return; }
+  if (!currentUser && password !== confirm) { setStatus('registerStatus','The passwords do not match.',true); return; }
+  if (!currentUser && password.length < 8) { setStatus('registerStatus','Use a password with at least 8 characters.',true); return; }
+  const button = document.getElementById('registerButton'); button.disabled = true;
+  try {
+    if (!currentUser) {
+      setStatus('registerStatus','Creating your secure AYANET account...');
+      await account.create({ userId: ID.unique(), email, password, name });
+      await account.createEmailPasswordSession({ email, password });
+      currentUser = await account.get();
+    } else {
+      setStatus('registerStatus','Updating your AYANET member profile...');
+    }
+    let profilePhoto = member && member.profilePhoto ? member.profilePhoto : '';
+    if (photoFile) {
+      try { profilePhoto = await uploadProfilePhoto(photoFile); }
+      catch (photoError) { console.warn('Profile photo upload failed:', photoError); setStatus('registerStatus','Your account is active, but the photo could not be uploaded. Saving the profile without the photo. ' + readableError(photoError),true); }
+    }
+    const data = { userId: currentUser.$id, fullName: name, username, county, bio, profilePhoto };
+    const row = await saveMemberProfile(data);
+    member = row;
+    setStatus('registerStatus','Your AYANET account and profile have been saved successfully.');
+    showMemberProfile(); showOnly('profileScreen');
+  } catch (error) {
+    console.error('AYANET registration/profile error:', error);
+    if (currentUser) {
+      document.getElementById('password').required = false;
+      document.getElementById('confirmPassword').required = false;
+    }
+    setStatus('registerStatus', readableError(error) + (currentUser ? '\nYour login account is active. Do not register again. You can sign in and submit the profile details again after the permission issue is fixed.' : ''), true);
+  } finally { button.disabled = false; }
+});
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!appwriteReady) { setStatus('loginStatus','Appwrite did not load. Check your internet connection, then refresh the page.',true); return; }
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const button = document.getElementById('loginButton'); button.disabled = true;
+  setStatus('loginStatus','Signing in securely...');
+  try {
+    await account.createEmailPasswordSession({ email, password });
+    currentUser = await account.get();
+    member = await findExistingMember();
+    if (member) { showMemberProfile(); showOnly('profileScreen'); setStatus('loginStatus','Welcome back to AYANET DAILY.'); }
+    else {
+      setStatus('loginStatus','You are signed in, but your member profile has not been saved yet. Fill in the profile form above and press Create AYANET account to finish it.');
+      document.getElementById('email').value = currentUser.email || email;
+      document.getElementById('fullName').value = currentUser.name || '';
+      document.getElementById('password').value = '';
+      document.getElementById('confirmPassword').value = '';
+      document.getElementById('password').required = false;
+      document.getElementById('confirmPassword').required = false;
+      document.getElementById('password').placeholder = 'Not needed when finishing an existing account';
+      document.getElementById('confirmPassword').placeholder = 'Not needed when finishing an existing account';
+      showRegister();
+    }
+  } catch (error) { console.error('AYANET login error:',error); setStatus('loginStatus',readableError(error),true); }
+  finally { button.disabled = false; }
+});
+
+async function signOut() {
+  try { if (account) await account.deleteSession({ sessionId: 'current' }); }
+  catch (error) { console.warn('Sign out:',error); }
+  currentUser = null; member = null;
+  document.getElementById('headerName').textContent = 'Join AYANET';
+  document.getElementById('postStatus').textContent = 'Sign in to publish posts to AYANET DAILY.';
+  document.getElementById('password').required = true;
+  document.getElementById('confirmPassword').required = true;
+  document.getElementById('password').placeholder = 'At least 8 characters';
+  document.getElementById('confirmPassword').placeholder = 'Type the password again';
+  showHome();
+}
+
+async function restoreSession() {
+  if (!appwriteReady) return;
+  try {
+    currentUser = await account.get();
+    member = await findExistingMember();
+    if (member) showMemberProfile();
+    else setStatus('loginStatus','You are signed in, but your member profile needs to be completed. Open your profile and complete the form.');
+  } catch (error) { currentUser = null; member = null; }
+}
+restoreSession();
+
+const photoInput = document.getElementById('photoInput');
+const videoInput = document.getElementById('videoInput');
+function chooseFile(file,type) {
+  if (!file) return;
+  if (type === 'photo' && !file.type.startsWith('image/')) { alert('Choose an image.'); return; }
+  if (type === 'video' && !file.type.startsWith('video/')) { alert('Choose a video.'); return; }
+  if (file.size > 50*1024*1024) { alert('Choose a file smaller than 50 MB.'); return; }
+  selectedFile = file; selectedType = type;
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = URL.createObjectURL(file);
+  const p = document.getElementById('preview'); p.style.display = 'block'; p.innerHTML = '';
+  const el = document.createElement(type === 'photo' ? 'img' : 'video'); el.src = previewUrl;
+  if (type === 'video') { el.controls = true; el.playsInline = true; }
+  p.appendChild(el);
+}
+photoInput.addEventListener('change',function(){chooseFile(this.files[0],'photo');videoInput.value='';});
+videoInput.addEventListener('change',function(){chooseFile(this.files[0],'video');photoInput.value='';});
+function publishPost() {
+  if (!currentUser) { alert('Please create an AYANET account or sign in before publishing.'); showRegister(); return; }
+  alert('Your account is connected. Online post publishing and media uploads are the next development stage.');
+}
+function addVibeVideo(file,caption) { const url=URL.createObjectURL(file); vibeVideos.push({url,caption:caption||'A new video from AYANET VIBE'}); renderVibe(); }
+function renderVibe() {
+  const feed=document.getElementById('vibeFeed'); feed.innerHTML='';
+  if(!vibeVideos.length){feed.innerHTML='<div class="vibeItem"><div class="vibeEmpty"><h2>Welcome to AYANET VIBE</h2><p>Upload a video to start your feed.</p><button class="primary" onclick="document.getElementById(\'vibeUpload\').click()">＋ Upload video</button></div></div>';return;}
+  vibeVideos.forEach(item=>{const slide=document.createElement('div');slide.className='vibeItem';const video=document.createElement('video');video.src=item.url;video.loop=true;video.muted=true;video.playsInline=true;video.controls=true;slide.appendChild(video);const info=document.createElement('div');info.className='vibeInfo';const name=document.createElement('strong');name.textContent=member?'@'+member.username:'AYANET MEMBER';const caption=document.createElement('p');caption.textContent=item.caption;info.appendChild(name);info.appendChild(caption);slide.appendChild(info);const actions=document.createElement('div');actions.className='vibeActions';actions.innerHTML='<button onclick="vibeLike(this)">♡</button><small>Like</small><button onclick="commentPost()">◯</button><small>Comment</small><button onclick="sharePost()">↗</button><small>Share</small>';slide.appendChild(actions);feed.appendChild(slide);});
+}
+document.getElementById('vibeUpload').addEventListener('change',function(){const file=this.files[0];if(!file)return;if(!file.type.startsWith('video/')){alert('Choose a video.');this.value='';return;}if(file.size>50*1024*1024){alert('Choose a video smaller than 50 MB.');this.value='';return;}addVibeVideo(file,'A new video from AYANET VIBE');this.value='';});
+function openVibe(button){document.getElementById('vibeScreen').classList.add('open');document.body.style.overflow='hidden';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');}
+function closeVibe(){document.getElementById('vibeScreen').classList.remove('open');document.body.style.overflow='';}
+function showOther(name,button){closeVibe();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');alert(name+' is coming in the next AYANET DAILY development stage.');}
+function likePost(button){button.classList.toggle('liked');button.textContent=button.classList.contains('liked')?'♥ Liked':'♡ Like';}
+function vibeLike(button){button.textContent=button.textContent==='♡'?'♥':'♡';}
+function commentPost(){alert('Comments will be connected with shared accounts in a later stage.');}
+function sharePost(){if(navigator.share)navigator.share({title:'AYANET DAILY',text:'Discover AYANET DAILY!'}).catch(()=>{});else alert('AYANET DAILY - Your world. Your people. Your next move.');}
+function vote(button){document.getElementById('voteMessage').textContent='Your choice: '+button.textContent+' (local preview only)';}
 </script></body></html>
