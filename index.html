@@ -280,13 +280,63 @@ function publishPost() {
   if (!currentUser) { alert('Please create an AYANET account or sign in before publishing.'); showRegister(); return; }
   alert('Your account is connected. Online post publishing and media uploads are the next development stage.');
 }
-function addVibeVideo(file,caption) { const url=URL.createObjectURL(file); vibeVideos.push({url,caption:caption||'A new video from AYANET VIBE'}); renderVibe(); }
-function renderVibe() {
-  const feed=document.getElementById('vibeFeed'); feed.innerHTML='';
-  if(!vibeVideos.length){feed.innerHTML='<div class="vibeItem"><div class="vibeEmpty"><h2>Welcome to AYANET VIBE</h2><p>Upload a video to start your feed.</p><button class="primary" onclick="document.getElementById(\'vibeUpload\').click()">＋ Upload video</button></div></div>';return;}
-  vibeVideos.forEach(item=>{const slide=document.createElement('div');slide.className='vibeItem';const video=document.createElement('video');video.src=item.url;video.loop=true;video.muted=true;video.playsInline=true;video.controls=true;slide.appendChild(video);const info=document.createElement('div');info.className='vibeInfo';const name=document.createElement('strong');name.textContent=member?'@'+member.username:'AYANET MEMBER';const caption=document.createElement('p');caption.textContent=item.caption;info.appendChild(name);info.appendChild(caption);slide.appendChild(info);const actions=document.createElement('div');actions.className='vibeActions';actions.innerHTML='<button onclick="vibeLike(this)">♡</button><small>Like</small><button onclick="commentPost()">◯</button><small>Comment</small><button onclick="sharePost()">↗</button><small>Share</small>';slide.appendChild(actions);feed.appendChild(slide);});
+function addVibeVideo(file,caption) {
+  const url=URL.createObjectURL(file);
+  vibeVideos.push({url,caption:caption||'A new video from AYANET VIBE',fileName:file.name||'video'});
+  renderVibe();
 }
-document.getElementById('vibeUpload').addEventListener('change',function(){const file=this.files[0];if(!file)return;if(!file.type.startsWith('video/')){alert('Choose a video.');this.value='';return;}if(file.size>50*1024*1024){alert('Choose a video smaller than 50 MB.');this.value='';return;}addVibeVideo(file,'A new video from AYANET VIBE');this.value='';});
+function renderVibe() {
+  const feed=document.getElementById('vibeFeed');
+  feed.innerHTML='';
+  if(!vibeVideos.length){
+    feed.innerHTML='<div class="vibeItem"><div class="vibeEmpty"><h2>Welcome to AYANET VIBE</h2><p>Upload a video to start your feed.</p><button class="primary" onclick="document.getElementById(\'vibeUpload\').click()">＋ Upload video</button></div></div>';
+    return;
+  }
+  vibeVideos.forEach(item=>{
+    const slide=document.createElement('div');
+    slide.className='vibeItem';
+    const video=document.createElement('video');
+    video.src=item.url;
+    video.loop=true;
+    video.muted=true;
+    video.defaultMuted=true;
+    video.autoplay=true;
+    video.playsInline=true;
+    video.controls=true;
+    video.preload='auto';
+    video.setAttribute('playsinline','');
+    video.setAttribute('webkit-playsinline','');
+    video.addEventListener('error',function(){
+      let message=slide.querySelector('.vibePlaybackError');
+      if(!message){
+        message=document.createElement('div');
+        message.className='vibePlaybackError';
+        message.style.cssText='position:absolute;left:15px;right:15px;top:50%;transform:translateY(-50%);background:#10264beF;color:white;padding:16px;border-radius:12px;text-align:center;z-index:4;line-height:1.5';
+        message.textContent='This video format is not supported by this browser. Please convert it to MP4 (H.264) and upload it again.';
+        slide.appendChild(message);
+      }
+    });
+    slide.appendChild(video);
+    const info=document.createElement('div');info.className='vibeInfo';
+    const name=document.createElement('strong');name.textContent=member?'@'+member.username:'AYANET MEMBER';
+    const caption=document.createElement('p');caption.textContent=item.caption;
+    info.appendChild(name);info.appendChild(caption);slide.appendChild(info);
+    const actions=document.createElement('div');actions.className='vibeActions';
+    actions.innerHTML='<button onclick="vibeLike(this)">♡</button><small>Like</small><button onclick="commentPost()">◯</button><small>Comment</small><button onclick="sharePost()">↗</button><small>Share</small>';
+    slide.appendChild(actions);feed.appendChild(slide);
+    video.play().catch(function(){
+      /* Browser autoplay policy may require the viewer to press Play. */
+    });
+  });
+}
+document.getElementById('vibeUpload').addEventListener('change',function(){
+  const file=this.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('video/')){alert('Choose a video.');this.value='';return;}
+  if(file.size>50*1024*1024){alert('Choose a video smaller than 50 MB.');this.value='';return;}
+  addVibeVideo(file,'A new video from AYANET VIBE');
+  this.value='';
+});
 function openVibe(button){document.getElementById('vibeScreen').classList.add('open');document.body.style.overflow='hidden';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');}
 function closeVibe(){document.getElementById('vibeScreen').classList.remove('open');document.body.style.overflow='';}
 function showOther(name,button){closeVibe();document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');alert(name+' is coming in the next AYANET DAILY development stage.');}
